@@ -1,0 +1,27 @@
+from celery import Celery
+import os
+
+REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
+
+celery_app = Celery(
+    "prozorro_worker",
+    broker=REDIS_URL,
+    backend=REDIS_URL,
+    include=["app.tasks.scraper_tasks"],
+)
+
+celery_app.conf.update(
+    task_serializer="json",
+    accept_content=["json"],
+    result_serializer="json",
+    timezone="Europe/Kyiv",
+    enable_utc=True,
+)
+
+# Планувальник запускає інкрементальну синхронізацію кожні 5 хвилин
+celery_app.conf.beat_schedule = {
+    "sync-prozorro-every-5-minutes": {
+        "task": "sync_prozorro_tenders",
+        "schedule": 300.0,
+    }
+}

@@ -1,0 +1,21 @@
+# Секреты и переменные окружения
+.env
+**/.env
+*.env.local
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+celerybeat-schedule*
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+
+# Системные и временные файлы
+.DS_Store
+Thumbs.db
+*.zip
+*.log
